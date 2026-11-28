@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HELL RUN — Global Matchmaking</title>
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="joinScreen" class="overlay">
+  <div class="panel lobby-panel">
+    <div class="eyebrow">GLOBAL MATCHMAKING • 4 PLAYER CO-OP</div>
+    <h1>HELL<span>RUN</span></h1>
+    <p>Bir arena seç, ekibine katıl veya kendi savaşını başlat.</p>
+    <label>OYUNCU ADI</label><input id="nameInput" maxlength="16" value="Hunter">
+    <div class="lobby-actions">
+      <button id="quickMatchButton" class="primary">HIZLI EŞLEŞME</button>
+      <button id="createPublicButton">AÇIK SUNUCU OLUŞTUR</button>
+    </div>
+    <div class="server-heading"><b>GLOBAL SUNUCU LİSTESİ</b><button id="refreshButton" class="refresh">YENİLE ↻</button></div>
+    <div id="serverList" class="server-list"><div class="empty-list">Sunucular aranıyor...</div></div>
+    <div class="private-join">
+      <label>ÖZEL ODA KODU</label>
+      <div class="code-row"><input id="roomInput" maxlength="10" placeholder="Arkadaşının oda kodu"><button id="joinButton">KATIL</button></div>
+    </div>
+    <small>Aynı anda en fazla 4 oyuncu. Açık sunucular bu oyun adresindeki oyunculara görünür.</small>
+    <div id="joinError" class="error"></div>
+  </div>
+</div>
+<div id="hud">
+  <div class="top-left glass"><b>HELL RUN</b><span> / SECTOR 01: BLOOD YARD</span><div id="roomLabel">ROOM: -----</div><div id="playersLabel">PLAYERS: 0/4</div></div>
+  <div class="top-right glass"><div class="eyebrow">MISSION</div><b id="mission">ELIMINATE ALL HOSTILES</b><div id="enemyCount">HOSTILES: 5</div></div>
+  <div class="bottom-left glass"><div class="health-label">VITALITY</div><div class="health-bar"><div id="healthFill"></div></div><b id="healthText">100</b><div class="weapon">REVOLVER <small>• AMMO ∞</small></div></div>
+  <div class="bottom-right glass"><div class="score-label">KILLS</div><b id="kills">0</b></div>
+  <div id="crosshair"><i></i><i></i><i></i><i></i></div>
+  <div class="bottom-help glass"><b>W A S D</b> MOVE <span>•</span> <b>MOUSE</b> AIM/FIRE <span>•</span> <b>SPACE</b> JUMP <span>•</span> <b>SHIFT</b> DASH <span>•</span> <b>ESC</b> UNLOCK MOUSE</div>
+  <div id="toast" class="toast"></div>
+  <div id="lockHint">OYUNA BAŞLAMAK İÇİN TIKLA</div>
+</div>
+<script src="/socket.io/socket.io.js"></script><script type="module" src="/game.js"></script>
+</body></html>
