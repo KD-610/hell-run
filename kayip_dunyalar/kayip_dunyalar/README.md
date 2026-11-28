@@ -1,18 +1,22 @@
-# HELL RUN — Global Matchmaking Prototype
+# HELL RUN — METAL CAMPAIGN
 
-## Features
-- Public global lobby list for players connected to this deployed HELL RUN service
-- Quick Match joins a waiting public room or creates one
-- Create public rooms with generated 5-character room codes
-- Join public rooms from the server browser
-- Private/friend rooms remain joinable by room code
-- Up to 4 players per room
+Browser FPS co-op prototype with 5 metal-themed sectors, global public room browser, quick match, room codes, 3 enemy archetypes, enemy pursuit/attacks, crushers, punch/parry and 3 weapon variants.
 
 ## Deploy
-Node.js 18+.
-- Build: `npm install`
-- Start: `npm start`
-- Root directory in Render: `kayip_dunyalar` if this repository folder is nested under that directory.
+- Node.js 18+
+- Build command: `npm install`
+- Start command: `npm start`
+- Render Root Directory: `kayip_dunyalar` (if repository files are inside this folder)
 
-## Important hosting note
-The public server browser lists rooms held by this single running Node.js process. It is a global list for all players using this deployed game URL, not a list of unrelated third-party game servers or separate geographic regions. The current in-memory room list resets when the service restarts or sleeps. For persistent multi-instance matchmaking, use a shared database/Redis and a Socket.IO adapter in a later production upgrade.
+## Controls
+- WASD: move
+- Mouse: aim
+- Left click: fire
+- 1 / 2 / 3: revolver / scattergun / rail cannon
+- Space: jump
+- Shift: dash
+- F: punch
+- Q: parry (brief timing window)
+- Ctrl: sprint
+
+Music and sound are generated with Web Audio after the player interacts with the game canvas. Public rooms are shared by all players connected to this single server process. Room state is in memory and resets on server restart/sleep; use shared Redis/database plus Socket.IO adapter for a scaled multi-instance deployment.
